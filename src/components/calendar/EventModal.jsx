@@ -49,7 +49,7 @@ const EventModal = ({ isOpen, onClose, onDelete, onSave, initialData, calendars 
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[2px]" onKeyDown={handleKeyDown}>
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-[500px] overflow-hidden animate-in fade-in zoom-in duration-150">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-2xl w-full max-w-[500px] mx-4 overflow-hidden animate-in fade-in zoom-in duration-150">
         <div className="bg-gray-50 dark:bg-gray-700/50 px-4 py-3 flex justify-between items-center border-b border-gray-100 dark:border-gray-600">
           <MoreVertical className="w-4 h-4 text-gray-400"/>
           <div className="flex space-x-2">

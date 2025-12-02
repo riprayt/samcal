@@ -256,25 +256,33 @@ export default function App() {
   return (
     <div className={`${isDarkMode ? 'dark' : ''} h-screen flex flex-col font-sans bg-white dark:bg-gray-900 overflow-hidden`}>
       <header className="h-16 border-b border-gray-200 dark:border-gray-700 px-4 flex items-center justify-between shrink-0 bg-white dark:bg-gray-800 z-30">
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-2 md:space-x-4">
            <button onClick={() => setSidebarOpen(!sidebarOpen)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full"><Menu className="w-5 h-5 text-gray-600 dark:text-gray-300"/></button>
-           <div className="flex items-center space-x-2 mr-4"><CalendarIcon className="w-8 h-8 text-blue-600" /><span className="text-xl font-medium text-gray-700 dark:text-gray-200 hidden md:block">SamCal</span></div>
-           <button onClick={() => setCurrentDate(new Date())} className="px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded text-sm font-medium text-gray-700 dark:text-gray-200">Today</button>
-           <div className="flex space-x-1"><button onClick={() => navDate(-1)} className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full"><ChevronLeft className="w-4 h-4 text-gray-600 dark:text-gray-300"/></button><button onClick={() => navDate(1)} className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full"><ChevronRight className="w-4 h-4 text-gray-600 dark:text-gray-300"/></button></div>
-           <h2 className="text-lg font-medium text-gray-700 dark:text-gray-200 ml-2">{currentDate.toLocaleString('default', { month: 'long', year: 'numeric' })}</h2>
+           <div className="flex items-center space-x-2 mr-2 md:mr-4"><CalendarIcon className="w-8 h-8 text-blue-600" /><span className="text-xl font-medium text-gray-700 dark:text-gray-200 hidden md:block">SamCal</span></div>
+           <button onClick={() => setCurrentDate(new Date())} className="px-2 py-1 md:px-3 md:py-1.5 border border-gray-300 dark:border-gray-600 rounded text-xs md:text-sm font-medium text-gray-700 dark:text-gray-200">Today</button>
+           <div className="flex space-x-1"><button onClick={() => navDate(-1)} className="p-1 md:p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full"><ChevronLeft className="w-4 h-4 text-gray-600 dark:text-gray-300"/></button><button onClick={() => navDate(1)} className="p-1 md:p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full"><ChevronRight className="w-4 h-4 text-gray-600 dark:text-gray-300"/></button></div>
+           <h2 className="text-sm md:text-lg font-medium text-gray-700 dark:text-gray-200 ml-2 truncate max-w-[100px] md:max-w-none">{currentDate.toLocaleString('default', { month: 'long', year: 'numeric' })}</h2>
         </div>
-        <div className="flex items-center space-x-3">
-           <div className="hidden md:flex bg-gray-100 dark:bg-gray-700 rounded-md p-0.5">{[VIEW_MODES.DAY, VIEW_MODES.WEEK, VIEW_MODES.MONTH].map(m => (<button key={m} onClick={() => setViewMode(m)} className={`px-3 py-1 rounded text-sm font-medium transition-all ${viewMode === m ? 'bg-white dark:bg-gray-600 shadow-sm text-gray-800 dark:text-white' : 'text-gray-600 dark:text-gray-400'}`}>{m === 'day' ? 'Day' : m === 'week' ? 'Week' : 'Month'}</button>))}</div>
-           <button onClick={() => setIsSyncOpen(true)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full">{connectedProvider ? <Cloud className="w-5 h-5 text-green-500"/> : <RefreshCw className="w-5 h-5 text-gray-600 dark:text-gray-300"/>}</button>
-           <button onClick={() => setIsDarkMode(!isDarkMode)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full">{isDarkMode ? <Sun className="w-5 h-5 text-gray-600 dark:text-gray-300"/> : <Moon className="w-5 h-5 text-gray-600 dark:text-gray-300"/>}</button>
+        <div className="flex items-center space-x-2 md:space-x-3">
+           <div className="flex bg-gray-100 dark:bg-gray-700 rounded-md p-0.5">
+             {[VIEW_MODES.DAY, VIEW_MODES.WEEK, VIEW_MODES.MONTH].map(m => (
+               <button key={m} onClick={() => setViewMode(m)} className={`px-2 py-1 md:px-3 rounded text-xs md:text-sm font-medium transition-all ${viewMode === m ? 'bg-white dark:bg-gray-600 shadow-sm text-gray-800 dark:text-white' : 'text-gray-600 dark:text-gray-400'}`}>
+                 {m === 'day' ? 'D' : m === 'week' ? 'W' : 'M'}
+                 <span className="hidden md:inline">{m === 'day' ? 'ay' : m === 'week' ? 'eek' : 'onth'}</span>
+               </button>
+             ))}
+           </div>
+           <button onClick={() => setIsSyncOpen(true)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full hidden md:block">{connectedProvider ? <Cloud className="w-5 h-5 text-green-500"/> : <RefreshCw className="w-5 h-5 text-gray-600 dark:text-gray-300"/>}</button>
+           <button onClick={() => setIsDarkMode(!isDarkMode)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full hidden md:block">{isDarkMode ? <Sun className="w-5 h-5 text-gray-600 dark:text-gray-300"/> : <Moon className="w-5 h-5 text-gray-600 dark:text-gray-300"/>}</button>
         </div>
       </header>
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 overflow-hidden relative">
         <Sidebar 
           isOpen={sidebarOpen} 
+          onClose={() => setSidebarOpen(false)}
           currentDate={currentDate} 
           setCurrentDate={setCurrentDate} 
-          onCreateClick={() => openNewModal()}
+          onCreateClick={() => { openNewModal(); setSidebarOpen(false); }}
           selectedColors={selectedColors}
           toggleColor={toggleColor}
           calendars={calendars}
@@ -282,8 +290,12 @@ export default function App() {
           toggleCalendar={toggleCalendar}
           onAddCalendar={addCalendar}
           onDeleteCalendar={deleteCalendar}
+          isDarkMode={isDarkMode}
+          setIsDarkMode={setIsDarkMode}
+          connectedProvider={connectedProvider}
+          onSyncClick={() => setIsSyncOpen(true)}
         />
-        <main className="flex-1 overflow-hidden bg-white dark:bg-gray-900 relative">
+        <main className="flex-1 overflow-hidden bg-white dark:bg-gray-900 relative w-full">
            {viewMode === VIEW_MODES.MONTH ? (
              <MonthView currentDate={currentDate} events={filteredEvents} onDateClick={(d) => { setCurrentDate(new Date(d)); setViewMode(VIEW_MODES.DAY); }} onEventClick={openEditModal} onContextMenu={handleContextMenu} />
            ) : (

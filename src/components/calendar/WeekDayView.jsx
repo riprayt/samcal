@@ -98,7 +98,7 @@ const WeekDayView = ({
   return (
     <div className="flex flex-col h-full bg-white dark:bg-gray-900 overflow-hidden select-none">
       <div className="flex border-b border-gray-200 dark:border-gray-700 shrink-0 bg-white dark:bg-gray-800 pr-[6px]">
-        <div className="w-16 flex-shrink-0 border-r border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 pt-10 text-xs text-gray-400 text-center">
+        <div className="w-12 md:w-16 flex-shrink-0 border-r border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 pt-10 text-[10px] md:text-xs text-gray-400 text-center">
           All Day
         </div>
         <div className="flex-1 flex flex-col">
@@ -107,8 +107,8 @@ const WeekDayView = ({
               const isToday = formatDateKey(d) === formatDateKey(new Date());
               return (
                 <div key={d.toString()} className="flex-1 py-3 text-center border-r border-gray-100 dark:border-gray-700/50">
-                  <div className={`text-xs font-semibold ${isToday ? 'text-blue-600' : 'text-gray-500 dark:text-gray-400'}`}>{d.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase()}</div>
-                  <div className={`w-8 h-8 mx-auto mt-1 flex items-center justify-center rounded-full text-lg ${isToday ? 'bg-blue-600 text-white' : 'text-gray-800 dark:text-gray-200'}`}>{d.getDate()}</div>
+                  <div className={`text-[10px] md:text-xs font-semibold ${isToday ? 'text-blue-600' : 'text-gray-500 dark:text-gray-400'}`}>{d.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase()}</div>
+                  <div className={`w-6 h-6 md:w-8 md:h-8 mx-auto mt-1 flex items-center justify-center rounded-full text-sm md:text-lg ${isToday ? 'bg-blue-600 text-white' : 'text-gray-800 dark:text-gray-200'}`}>{d.getDate()}</div>
                 </div>
               );
             })}
@@ -124,7 +124,7 @@ const WeekDayView = ({
                        key={ev.id}
                        onClick={(e) => { e.stopPropagation(); onEventClick(ev); }}
                        onContextMenu={(e) => onContextMenu(e, ev)}
-                       className={`text-xs px-2 py-1 rounded truncate cursor-pointer ${ev.color?.bgLight || 'bg-blue-100'} ${ev.color?.text || 'text-blue-700'}`}
+                       className={`text-[10px] md:text-xs px-1 md:px-2 py-0.5 md:py-1 rounded truncate cursor-pointer ${ev.color?.bgLight || 'bg-blue-100'} ${ev.color?.text || 'text-blue-700'}`}
                      >
                        {ev.title}
                      </div>
@@ -137,8 +137,8 @@ const WeekDayView = ({
       </div>
       <div className="flex-1 overflow-y-auto relative custom-scrollbar" ref={containerRef} onMouseUp={handleMouseUp} onMouseLeave={handleMouseUp} onMouseMove={handleContainerMouseMove}>
         <div className="flex relative min-h-[1440px]" style={{ height: '1440px' }}>
-          <div className="w-16 flex-shrink-0 border-r border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 select-none pt-2 z-30">
-            {hours.map(h => (<div key={h} className="h-[60px] text-right pr-2 text-xs text-gray-400 relative -top-3">{h !== 0 && `${h}:00`}</div>))}
+          <div className="w-12 md:w-16 flex-shrink-0 border-r border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 select-none pt-2 z-30">
+            {hours.map(h => (<div key={h} className="h-[60px] text-right pr-1 md:pr-2 text-[10px] md:text-xs text-gray-400 relative -top-3">{h !== 0 && `${h}:00`}</div>))}
           </div>
           <div className="flex-1 flex relative">
             <div className="absolute inset-0 z-0 pointer-events-none">{hours.map(h => (<div key={`line-${h}`} className="h-[60px] border-b border-gray-50 dark:border-gray-700/50 w-full"></div>))}</div>

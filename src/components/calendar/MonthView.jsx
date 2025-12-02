@@ -15,7 +15,7 @@ const MonthView = ({ currentDate, events, onDateClick, onEventClick, onContextMe
            const isToday = dKey === formatDateKey(new Date());
            const dayEvents = events.filter(e => e.startDate <= dKey && e.endDate >= dKey).sort((a,b) => a.startTime.localeCompare(b.startTime));
            return (
-             <div key={d} onClick={() => onDateClick(dKey)} className={`border-b border-r border-gray-100 dark:border-gray-700 p-1 flex flex-col cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors relative min-h-[80px] ${isToday ? 'bg-blue-50/50 dark:bg-blue-900/10' : ''}`}>
+             <div key={d} onClick={() => onDateClick(dKey)} className={`border-b border-r border-gray-100 dark:border-gray-700 p-1 flex flex-col cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors relative min-h-[60px] md:min-h-[100px] ${isToday ? 'bg-blue-50/50 dark:bg-blue-900/10' : ''}`}>
                <div className="flex justify-center mb-1"><span className={`text-xs font-medium w-6 h-6 flex items-center justify-center rounded-full ${isToday ? 'bg-blue-600 text-white' : 'text-gray-700 dark:text-gray-400'}`}>{d}</span></div>
                <div className="flex-1 flex flex-col gap-1 overflow-hidden">
                   {dayEvents.slice(0, 3).map(ev => (
