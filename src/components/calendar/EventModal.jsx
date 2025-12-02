@@ -14,6 +14,7 @@ const EventModal = ({ isOpen, onClose, onDelete, onSave, initialData, calendars 
   const [endT, setEndT] = useState('10:00');
   const [color, setColor] = useState(COLORS[1]);
   const [calendarId, setCalendarId] = useState('');
+  const [isAllDay, setIsAllDay] = useState(false);
 
   useEffect(() => {
     if (isOpen && initialData) {
@@ -25,15 +26,17 @@ const EventModal = ({ isOpen, onClose, onDelete, onSave, initialData, calendars 
       setEndT(initialData.endTime || '10:00');
       setColor(initialData.color || COLORS[1]);
       setCalendarId(initialData.calendarId || (calendars.length > 0 ? calendars[0].id : ''));
+      setIsAllDay(initialData.isAllDay || false);
     } else if (isOpen && calendars.length > 0) {
       setCalendarId(calendars[0].id);
+      setIsAllDay(false);
     }
   }, [isOpen, initialData, calendars]);
 
   const handleKeyDown = (e) => {
     if ((e.key === 'Enter' && !e.shiftKey) || e.key === 'Escape') {
       e.preventDefault();
-      onSave({title, description: desc, startDate: startD, endDate: endD, startTime: startT, endTime: endT, color, calendarId});
+      onSave({title, description: desc, startDate: startD, endDate: endD, startTime: startT, endTime: endT, color, calendarId, isAllDay});
     }
   };
 
@@ -57,8 +60,26 @@ const EventModal = ({ isOpen, onClose, onDelete, onSave, initialData, calendars 
         <div className="p-6 space-y-4">
           <input autoFocus className="w-full text-2xl font-normal text-gray-800 dark:text-white border-b-2 border-gray-200 dark:border-gray-600 focus:border-blue-500 bg-transparent outline-none pb-1" placeholder="Add title" value={title} onChange={e => setTitle(e.target.value)} />
           <div className="flex flex-col space-y-3">
-             <div className="flex items-center space-x-2"><Clock className="w-5 h-5 text-gray-400" /><div className="flex-1 flex gap-2"><CustomDatePicker value={startD} onChange={setStartD} /><div className="w-28"><CustomSelectUI value={startT} onChange={setStartT} options={timeOptions}/></div></div></div>
-             <div className="flex items-center space-x-2"><div className="w-5" /><div className="flex-1 flex gap-2"><CustomDatePicker value={endD} onChange={setEndD} /><div className="w-28"><CustomSelectUI value={endT} onChange={setEndT} options={timeOptions}/></div></div></div>
+             <div className="flex items-center space-x-2">
+               <Clock className="w-5 h-5 text-gray-400" />
+               <div className="flex-1 flex flex-col gap-2">
+                 <div className="flex items-center space-x-2">
+                   <input type="checkbox" id="allDay" checked={isAllDay} onChange={e => setIsAllDay(e.target.checked)} className="rounded border-gray-300 text-blue-600 focus:ring-blue-500" />
+                   <label htmlFor="allDay" className="text-sm text-gray-700 dark:text-gray-300">All day</label>
+                 </div>
+                 <div className="flex gap-2">
+                   <CustomDatePicker value={startD} onChange={setStartD} />
+                   {!isAllDay && <div className="w-28"><CustomSelectUI value={startT} onChange={setStartT} options={timeOptions}/></div>}
+                 </div>
+               </div>
+             </div>
+             <div className="flex items-center space-x-2">
+               <div className="w-5" />
+               <div className="flex-1 flex gap-2">
+                 <CustomDatePicker value={endD} onChange={setEndD} />
+                 {!isAllDay && <div className="w-28"><CustomSelectUI value={endT} onChange={setEndT} options={timeOptions}/></div>}
+               </div>
+             </div>
           </div>
           
           {calendars.length > 0 && (
@@ -81,7 +102,7 @@ const EventModal = ({ isOpen, onClose, onDelete, onSave, initialData, calendars 
           <div className="flex items-start space-x-3"><FileText className="w-5 h-5 text-gray-400 mt-1" /><textarea className="flex-1 bg-gray-50 dark:bg-gray-700/50 rounded-lg p-2 text-sm text-gray-700 dark:text-white resize-none outline-none focus:ring-1 focus:ring-blue-500" rows={3} placeholder="Add description" value={desc} onChange={e => setDesc(e.target.value)} /></div>
           <div className="flex items-center space-x-3"><div className={`w-5 h-5 rounded-full ${color.value} ring-2 ring-offset-1 ring-gray-200`}></div><div className="flex-1 flex flex-wrap gap-2">{COLORS.map(c => (<button key={c.name} onClick={() => setColor(c)} className={`w-5 h-5 rounded-full ${c.value} hover:scale-110 transition-transform`} />))}</div></div>
         </div>
-        <div className="px-6 py-4 flex justify-end"><button onClick={() => onSave({title, description: desc, startDate: startD, endDate: endD, startTime: startT, endTime: endT, color, calendarId})} className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md font-medium shadow-sm">Save</button></div>
+        <div className="px-6 py-4 flex justify-end"><button onClick={() => onSave({title, description: desc, startDate: startD, endDate: endD, startTime: startT, endTime: endT, color, calendarId, isAllDay})} className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-md font-medium shadow-sm">Save</button></div>
       </div>
     </div>
   );

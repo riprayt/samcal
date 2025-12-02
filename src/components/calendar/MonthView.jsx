@@ -20,7 +20,7 @@ const MonthView = ({ currentDate, events, onDateClick, onEventClick, onContextMe
                <div className="flex-1 flex flex-col gap-1 overflow-hidden">
                   {dayEvents.slice(0, 3).map(ev => (
                     <div key={ev.id} onContextMenu={(e) => onContextMenu(e, ev)} onClick={(e) => { e.stopPropagation(); onEventClick(ev); }} className={`text-[10px] px-1.5 py-0.5 rounded truncate font-medium border-l-2 cursor-pointer shadow-sm ${ev.color?.bgLight || 'bg-blue-100'} ${ev.color?.text || 'text-blue-800'} ${ev.color?.border || 'border-blue-500'} dark:bg-opacity-20`}>
-                       {ev.time || ev.startTime} {ev.title}
+                       {!ev.isAllDay && (ev.time || ev.startTime)} {ev.title}
                     </div>
                   ))}
                   {dayEvents.length > 3 && <div className="text-[10px] text-gray-400 text-center">+ {dayEvents.length - 3}</div>}

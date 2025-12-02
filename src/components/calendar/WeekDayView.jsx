@@ -92,20 +92,47 @@ const WeekDayView = ({
     calc(); const int = setInterval(calc, 60000); return () => clearInterval(int);
   }, []);
 
+  const allDayEvents = events.filter(e => e.isAllDay);
+  const timeEvents = events.filter(e => !e.isAllDay);
+
   return (
     <div className="flex flex-col h-full bg-white dark:bg-gray-900 overflow-hidden select-none">
       <div className="flex border-b border-gray-200 dark:border-gray-700 shrink-0 bg-white dark:bg-gray-800 pr-[6px]">
-        <div className="w-16 flex-shrink-0 border-r border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800"></div>
-        <div className="flex-1 flex">
-          {dayCols.map(d => {
-             const isToday = formatDateKey(d) === formatDateKey(new Date());
-             return (
-               <div key={d.toString()} className="flex-1 py-3 text-center border-r border-gray-100 dark:border-gray-700/50">
-                 <div className={`text-xs font-semibold ${isToday ? 'text-blue-600' : 'text-gray-500 dark:text-gray-400'}`}>{d.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase()}</div>
-                 <div className={`w-8 h-8 mx-auto mt-1 flex items-center justify-center rounded-full text-lg ${isToday ? 'bg-blue-600 text-white' : 'text-gray-800 dark:text-gray-200'}`}>{d.getDate()}</div>
-               </div>
-             );
-          })}
+        <div className="w-16 flex-shrink-0 border-r border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 pt-10 text-xs text-gray-400 text-center">
+          All Day
+        </div>
+        <div className="flex-1 flex flex-col">
+          <div className="flex">
+            {dayCols.map(d => {
+              const isToday = formatDateKey(d) === formatDateKey(new Date());
+              return (
+                <div key={d.toString()} className="flex-1 py-3 text-center border-r border-gray-100 dark:border-gray-700/50">
+                  <div className={`text-xs font-semibold ${isToday ? 'text-blue-600' : 'text-gray-500 dark:text-gray-400'}`}>{d.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase()}</div>
+                  <div className={`w-8 h-8 mx-auto mt-1 flex items-center justify-center rounded-full text-lg ${isToday ? 'bg-blue-600 text-white' : 'text-gray-800 dark:text-gray-200'}`}>{d.getDate()}</div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="flex border-t border-gray-100 dark:border-gray-700/50 min-h-[30px]">
+             {dayCols.map(d => {
+               const dKey = formatDateKey(d);
+               const daysEvents = allDayEvents.filter(e => e.startDate <= dKey && e.endDate >= dKey);
+               return (
+                 <div key={`ad-${dKey}`} className="flex-1 border-r border-gray-100 dark:border-gray-700/50 p-1 space-y-1">
+                   {daysEvents.map(ev => (
+                     <div 
+                       key={ev.id}
+                       onClick={(e) => { e.stopPropagation(); onEventClick(ev); }}
+                       onContextMenu={(e) => onContextMenu(e, ev)}
+                       className={`text-xs px-2 py-1 rounded truncate cursor-pointer ${ev.color?.bgLight || 'bg-blue-100'} ${ev.color?.text || 'text-blue-700'}`}
+                     >
+                       {ev.title}
+                     </div>
+                   ))}
+                 </div>
+               );
+             })}
+          </div>
         </div>
       </div>
       <div className="flex-1 overflow-y-auto relative custom-scrollbar" ref={containerRef} onMouseUp={handleMouseUp} onMouseLeave={handleMouseUp} onMouseMove={handleContainerMouseMove}>
@@ -123,7 +150,7 @@ const WeekDayView = ({
             )}
             {dayCols.map((dayDate) => {
               const dKey = formatDateKey(dayDate);
-              const dayEvents = events.filter(e => e.startDate <= dKey && e.endDate >= dKey);
+              const dayEvents = timeEvents.filter(e => e.startDate <= dKey && e.endDate >= dKey);
               return (
                 <div key={dKey} className={`flex-1 border-r border-gray-100 dark:border-gray-700 relative group ${hoveredDay === dKey && moveDrag.active ? 'bg-blue-50/20 dark:bg-blue-900/10' : ''}`} onMouseDown={(e) => handleGridMouseDown(e, dayDate)} onMouseMove={handleGridMouseMove} onMouseEnter={() => setHoveredDay(dKey)}>
                   {createDrag.active && createDrag.dayDate === dKey && (

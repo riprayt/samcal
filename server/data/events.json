@@ -66,11 +66,11 @@
     "startTime": "21:00",
     "endTime": "22:45",
     "color": {
-      "name": "Graphite",
-      "value": "bg-gray-600",
-      "text": "text-gray-600",
-      "border": "border-gray-600",
-      "bgLight": "bg-gray-100"
+      "name": "Peacock",
+      "value": "bg-cyan-600",
+      "text": "text-cyan-600",
+      "border": "border-cyan-600",
+      "bgLight": "bg-cyan-100"
     },
     "calendarId": "default",
     "date": "2025-12-02"
