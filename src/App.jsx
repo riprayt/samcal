@@ -28,6 +28,7 @@ export default function App() {
   const [calendars, setCalendars] = useState([]);
   const [selectedCalendars, setSelectedCalendars] = useState([]);
   const [loadError, setLoadError] = useState(false);
+  const [storageMode, setStorageMode] = useState('api'); // 'api' or 'local'
 
   useEffect(() => {
     Promise.all([
@@ -48,11 +49,33 @@ export default function App() {
       }
       setIsLoaded(true);
       setLoadError(false);
+      setStorageMode('api');
     })
     .catch(err => {
-      console.error('Failed to load data', err);
-      setLoadError(true);
-      // Do not set isLoaded(true) to prevent overwriting data with empty state
+      console.warn('API unavailable, falling back to localStorage', err);
+      setStorageMode('local');
+      
+      // Load from localStorage
+      try {
+        const localEvents = JSON.parse(localStorage.getItem('samcal-events') || '[]');
+        const localCalendars = JSON.parse(localStorage.getItem('samcal-calendars') || '[]');
+        
+        setEvents(localEvents);
+        if (localCalendars.length > 0) {
+          setCalendars(localCalendars);
+          setSelectedCalendars(localCalendars.map(c => c.id));
+        } else {
+          // Default calendar if none exists
+          const defaultCal = { id: 'default', name: 'Personal', color: 'blue' };
+          setCalendars([defaultCal]);
+          setSelectedCalendars([defaultCal.id]);
+        }
+        setIsLoaded(true);
+        setLoadError(false);
+      } catch (e) {
+        console.error('Failed to load from localStorage', e);
+        setLoadError(true);
+      }
     });
 
     const theme = localStorage.getItem('samcal-theme');
@@ -63,23 +86,31 @@ export default function App() {
 
   useEffect(() => {
     if (isLoaded && !loadError) {
-      fetch('/api/events', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(events)
-      }).catch(err => console.error('Failed to save events', err));
+      if (storageMode === 'api') {
+        fetch('/api/events', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(events)
+        }).catch(err => console.error('Failed to save events', err));
+      } else {
+        localStorage.setItem('samcal-events', JSON.stringify(events));
+      }
     }
-  }, [events, isLoaded, loadError]);
+  }, [events, isLoaded, loadError, storageMode]);
 
   useEffect(() => {
     if (isLoaded && !loadError) {
-      fetch('/api/calendars', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(calendars)
-      }).catch(err => console.error('Failed to save calendars', err));
+      if (storageMode === 'api') {
+        fetch('/api/calendars', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(calendars)
+        }).catch(err => console.error('Failed to save calendars', err));
+      } else {
+        localStorage.setItem('samcal-calendars', JSON.stringify(calendars));
+      }
     }
-  }, [calendars, isLoaded, loadError]);
+  }, [calendars, isLoaded, loadError, storageMode]);
 
   useEffect(() => localStorage.setItem('samcal-theme', isDarkMode ? 'dark' : 'light'), [isDarkMode]);
 
@@ -165,6 +196,13 @@ export default function App() {
   const addCalendar = async (name) => {
     const newCal = { id: generateId(), name, color: 'blue' };
     const updatedCalendars = [...calendars, newCal];
+    
+    if (storageMode === 'local') {
+      setCalendars(updatedCalendars);
+      setSelectedCalendars([...selectedCalendars, newCal.id]);
+      return;
+    }
+
     try {
       const res = await fetch('/api/calendars', {
         method: 'POST',
@@ -188,6 +226,13 @@ export default function App() {
     if (!confirm("Are you sure you want to delete this calendar?")) return;
 
     const updatedCalendars = calendars.filter(c => c.id !== id);
+    
+    if (storageMode === 'local') {
+      setCalendars(updatedCalendars);
+      setSelectedCalendars(selectedCalendars.filter(cid => cid !== id));
+      return;
+    }
+
     try {
       const res = await fetch('/api/calendars', {
         method: 'POST',
