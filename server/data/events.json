@@ -1,0 +1,78 @@
+[
+  {
+    "id": "q25duw2f0",
+    "created": "2025-12-02T14:11:34.578Z",
+    "title": "sdasd",
+    "description": "",
+    "startDate": "2025-12-02",
+    "endDate": "2025-12-02",
+    "startTime": "17:00",
+    "endTime": "20:30",
+    "color": {
+      "name": "Blueberry",
+      "value": "bg-blue-600",
+      "text": "text-blue-600",
+      "border": "border-blue-600",
+      "bgLight": "bg-blue-100"
+    },
+    "calendarId": "kednv5rjb",
+    "date": "2025-12-02"
+  },
+  {
+    "id": "91fzcqajz",
+    "created": "2025-12-02T14:11:34.578Z",
+    "title": "sdasd (Copy)",
+    "description": "",
+    "startDate": "2025-12-03",
+    "endDate": "2025-12-03",
+    "startTime": "18:15",
+    "endTime": "21:45",
+    "color": {
+      "name": "Blueberry",
+      "value": "bg-blue-600",
+      "text": "text-blue-600",
+      "border": "border-blue-600",
+      "bgLight": "bg-blue-100"
+    },
+    "calendarId": "kednv5rjb",
+    "date": "2025-12-03"
+  },
+  {
+    "id": "d3l1494ud",
+    "created": "2025-12-02T14:14:30.751Z",
+    "title": "testdasda",
+    "description": "",
+    "startDate": "2025-12-02",
+    "endDate": "2025-12-02",
+    "startTime": "16:45",
+    "endTime": "19:00",
+    "color": {
+      "name": "Blueberry",
+      "value": "bg-blue-600",
+      "text": "text-blue-600",
+      "border": "border-blue-600",
+      "bgLight": "bg-blue-100"
+    },
+    "calendarId": "default",
+    "date": "2025-12-02"
+  },
+  {
+    "id": "vfgf8rfx7",
+    "created": "2025-12-02T14:14:55.771Z",
+    "title": "dsadas",
+    "description": "",
+    "startDate": "2025-12-02",
+    "endDate": "2025-12-02",
+    "startTime": "21:00",
+    "endTime": "22:45",
+    "color": {
+      "name": "Graphite",
+      "value": "bg-gray-600",
+      "text": "text-gray-600",
+      "border": "border-gray-600",
+      "bgLight": "bg-gray-100"
+    },
+    "calendarId": "default",
+    "date": "2025-12-02"
+  }
+]
